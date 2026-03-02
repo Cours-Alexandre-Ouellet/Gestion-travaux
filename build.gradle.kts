@@ -26,8 +26,9 @@ tasks.withType<JavaCompile> {
 }
 
 application {
+    applicationDefaultJvmArgs = listOf("--enable-native-access=javafx.graphics")
     mainModule.set("edu.cegepvicto.gestiontravaux")
-    mainClass.set("edu.cegepvicto.gestiontravaux.HelloApplication")
+    mainClass.set("edu.cegepvicto.gestiontravaux.GestionTravauxApplication")
 }
 
 javafx {
@@ -44,6 +45,7 @@ dependencies {
 }
 
 tasks.withType<Test> {
+    jvmArgs = listOf("--enable-native-access=javafx.graphics")
     useJUnitPlatform()
 }
 
