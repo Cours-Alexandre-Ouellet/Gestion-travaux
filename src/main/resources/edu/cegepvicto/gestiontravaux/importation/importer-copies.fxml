@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.Text?>
+
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import edu.cegepvicto.gestiontravaux.selectionDisque.TypeSelectionDisque?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      prefHeight="400.0" prefWidth="600.0">
+    <fx:define>
+        <ToggleGroup fx:id="typeImportationToggleGroup"/>
+    </fx:define>
+    <padding>
+        <Insets top="10" left="10"/>
+    </padding>
+
+    <GridPane>
+        <Text GridPane.columnIndex="0" GridPane.rowIndex="0">1 - Sélectionner le chemin d'importation</Text>
+        <ToggleButton GridPane.columnIndex="0" GridPane.rowIndex="1" toggleGroup="$typeImportationToggleGroup"
+                      selected="true" >
+            Dossier compressé
+            <userData>
+                <TypeSelectionDisque fx:constant="REPERTOIRE" />
+            </userData>
+        </ToggleButton>
+        <ToggleButton GridPane.columnIndex="1" GridPane.rowIndex="1" toggleGroup="$typeImportationToggleGroup">Répertoire
+            <userData>
+                <TypeSelectionDisque fx:constant="DOSSIER_COMPRESSE" />
+            </userData>
+        </ToggleButton>
+        <TextField GridPane.columnIndex="0" GridPane.rowIndex="2" fx:id="cheminImportation"/>
+        <Button GridPane.columnIndex="1" GridPane.rowIndex="2" onAction="#parcourirDisque">Parcourir</Button>
+    </GridPane>
+    <TreeView fx:id="previsualiserImportation"/>
+</VBox>
